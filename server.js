@@ -1,11 +1,16 @@
-const express = require('express');
+require('dotenv').config();
 
+const express = require('express');
 const app = express();
 
-app.get('/', (req, res) => {
-    res.send('<h1>Привет, Октагон!</h1>');
-});
+const apiRoutes = require('./routes/api');
 
-app.listen(3000, () => {
-    console.log('Сервер запущен на порту 3000');
+app.use(express.json());
+
+app.use('/', apiRoutes);
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server started on port ${PORT}`);
 });
